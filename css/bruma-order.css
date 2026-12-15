@@ -1,0 +1,474 @@
+/* El panel usa el papel de la comanda y los filetes de la carta. */
+.order-dialog {
+    --order-gutter: clamp(1rem, 4vw, 2rem);
+    --order-rule: #c4af9e;
+    --order-control-border: #927865;
+    --order-paper: #fffaf3;
+    position: fixed;
+    inset: 0 0 0 auto;
+    inline-size: min(100%, 33rem);
+    block-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--white-color);
+    color: var(--dark-color);
+    box-shadow: -.75rem 0 2.25rem #281b1733;
+    transform: translateX(100%);
+}
+
+.order-dialog[open] {
+    transform: translateX(0);
+}
+
+.order-dialog::backdrop {
+    background: #211611;
+    opacity: 0;
+}
+
+.order-dialog[open]::backdrop {
+    opacity: .64;
+}
+
+html:has(.order-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+.order-dialog [hidden] {
+    display: none;
+}
+
+.order-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: 100%;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: .75rem;
+    padding: clamp(.9rem, 3vw, 1.6rem) var(--order-gutter) 1rem;
+    border-block-start: 3px solid var(--primary-color);
+    border-block-end: 1px solid var(--order-rule);
+}
+
+.order-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 .35rem;
+    color: var(--primary-color);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.order-eyebrow::before {
+    inline-size: 1.2rem;
+    block-size: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.order-header h2 {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(1.8rem, 5.8vw, 2.9rem);
+    overflow-wrap: anywhere;
+}
+
+.order-close {
+    display: grid;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--order-control-border);
+    background: transparent;
+    color: inherit;
+    font: 1.65rem / 1 Georgia, serif;
+}
+
+.order-close:hover {
+    background: var(--order-paper);
+}
+
+.order-dialog :is(button, input, select, h2):focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.order-panel {
+    display: grid;
+    min-block-size: 0;
+    block-size: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.order-view-product {
+    min-block-size: 0;
+}
+
+.order-scroll {
+    min-block-size: 0;
+    padding: clamp(1rem, 3vw, 1.5rem) var(--order-gutter);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: .6rem;
+}
+
+.order-product-photo {
+    display: grid;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    margin: 0 0 1rem;
+    overflow: hidden;
+    background: #e0d3c3;
+}
+
+.order-product-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    object-fit: cover;
+}
+
+.order-photo-fallback {
+    margin: 1rem;
+    color: var(--p-color);
+    font: italic 1.25rem / 1.35 Georgia, serif;
+    text-align: center;
+}
+
+.order-product-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .25rem 1rem;
+    align-items: baseline;
+    margin-block-end: 1.25rem;
+}
+
+.order-product-summary p {
+    margin: 0;
+    color: var(--p-color);
+    font-size: .9375rem;
+}
+
+.order-product-summary .order-product-price {
+    color: var(--dark-color);
+    font: 1.4rem / 1 Georgia, serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+}
+
+.order-product-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.35rem;
+}
+
+.order-field {
+    display: grid;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: .4rem;
+    color: var(--dark-color);
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+.order-field select {
+    min-inline-size: min(100%, 10rem);
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    padding-inline: .45rem;
+    border: 1px solid var(--order-control-border);
+    border-radius: 0;
+    background-color: var(--order-paper);
+    color: inherit;
+    font: 400 .875rem / 1.25 Arial, sans-serif;
+}
+
+.order-stepper {
+    display: grid;
+    grid-template-columns: 44px minmax(2.4rem, 3rem) 44px;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    border: 1px solid var(--order-control-border);
+}
+
+.order-stepper :is(button, input) {
+    min-inline-size: 0;
+    min-block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--order-paper);
+    color: var(--dark-color);
+    font-weight: 400;
+    text-align: center;
+}
+
+.order-stepper button {
+    font: 1.25rem / 1 Georgia, serif;
+}
+
+.order-stepper input {
+    appearance: textfield;
+    border-inline: 1px solid var(--order-rule);
+    font-variant-numeric: tabular-nums;
+}
+
+.order-stepper input::-webkit-inner-spin-button,
+.order-stepper input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+.order-stepper button:hover:not([aria-disabled="true"]) {
+    background-color: #eaddcd;
+}
+
+.order-actions {
+    padding: .8rem var(--order-gutter) max(1rem, env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--order-rule);
+    background: var(--white-color);
+}
+
+.order-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    margin: 0 0 .65rem;
+    font: 1.25rem / 1.25 Georgia, serif;
+}
+
+.order-total strong,
+.order-line-subtotal,
+.order-receipt-line strong {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.order-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .75rem;
+}
+
+.order-button,
+.order-line-remove {
+    min-block-size: 44px;
+    border-radius: 0;
+    font: 700 .875rem / 1.25 Arial, sans-serif;
+}
+
+.order-button {
+    padding: .65rem 1rem;
+    border: 1px solid var(--primary-color);
+}
+
+.order-button-primary {
+    flex: 1 1 auto;
+    background: var(--primary-color);
+    color: #fffaf3;
+}
+
+.order-button-primary:hover:not(:disabled) {
+    background: #394733;
+}
+
+.order-button-secondary {
+    background: transparent;
+    color: var(--primary-color);
+}
+
+.order-button-secondary:hover {
+    background: var(--order-paper);
+}
+
+.order-dialog button:is(:disabled, [aria-disabled="true"]) {
+    opacity: .52;
+    cursor: default;
+}
+
+.order-note,
+.order-line-option {
+    color: var(--p-color);
+    font-size: .875rem;
+}
+
+.order-empty {
+    margin: 1.75rem 0 0;
+    font: italic 1.35rem / 1.35 Georgia, serif;
+}
+
+.order-lines,
+.order-receipt-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-line,
+.order-receipt-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .4rem 1rem;
+    padding-block: .9rem;
+    border-block-start: 1px solid var(--order-rule);
+    color: var(--dark-color);
+}
+
+.order-line-copy p {
+    margin: 0;
+}
+
+.order-line-name {
+    color: inherit;
+    font: 1.2rem / 1.2 Georgia, serif;
+}
+
+.order-line-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem .5rem;
+}
+
+.order-line-remove {
+    padding-inline: .35rem;
+    border: 0;
+    background: transparent;
+    color: var(--p-color);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.order-line-remove:hover {
+    color: var(--dark-color);
+}
+
+.order-receipt {
+    position: relative;
+    padding: clamp(.8rem, 3vw, 1.5rem);
+    border-block: 2px dashed var(--order-rule);
+    background: var(--order-paper);
+}
+
+.order-receipt::before {
+    position: absolute;
+    inset: -2px 0 auto;
+    block-size: 2px;
+    background: var(--primary-color);
+    transform-origin: left;
+    content: "";
+}
+
+.order-stamp {
+    display: table;
+    margin: 0 0 .9rem;
+    padding: .25rem .45rem;
+    border: 1px solid currentColor;
+    color: var(--primary-color);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.order-receipt-line {
+    padding-block: .65rem;
+    font-size: .9375rem;
+}
+
+.order-receipt .order-total {
+    margin-block: .45rem .55rem;
+    padding-block-start: .7rem;
+    border-block-start: 1px dashed var(--order-rule);
+}
+
+.order-receipt .order-note {
+    margin: 0;
+}
+
+@media (max-width: 575.98px) {
+    .order-dialog {
+        inset: auto 0 0;
+        inline-size: 100%;
+        block-size: 92%;
+        block-size: 92dvh;
+        box-shadow: 0 -.65rem 2rem #281b1733;
+        transform: translateY(100%);
+    }
+
+    .order-dialog[open] {
+        transform: translateY(0);
+    }
+
+    .order-product-photo {
+        aspect-ratio: 7 / 5;
+    }
+
+    .order-field select,
+    .order-stepper input {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .order-dialog button {
+        transition: background-color 160ms ease, transform 160ms var(--bruma-ease-out);
+    }
+
+    .order-dialog button:active:not(:disabled, [aria-disabled="true"]) {
+        transform: translateY(1px);
+    }
+
+    .order-receipt::before {
+        animation: draw-editorial-rule 200ms var(--bruma-ease-out) both;
+    }
+
+    @supports (transition-behavior: allow-discrete) {
+        .order-dialog {
+            transition: transform 360ms var(--bruma-ease-out), overlay 360ms allow-discrete,
+                display 360ms allow-discrete;
+        }
+
+        .order-dialog::backdrop {
+            transition: opacity 280ms ease, overlay 360ms allow-discrete, display 360ms allow-discrete;
+        }
+
+        @starting-style {
+            .order-dialog[open] {
+                transform: translateX(100%);
+            }
+
+            .order-dialog[open]::backdrop {
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            @starting-style {
+                .order-dialog[open] {
+                    transform: translateY(100%);
+                }
+            }
+        }
+    }
+}

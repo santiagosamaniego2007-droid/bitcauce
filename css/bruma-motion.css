@@ -1,0 +1,95 @@
+/* Máscaras tipográficas y filetes del recorrido editorial. */
+[data-motion-chapter] .section-label::before {
+    content: none;
+}
+
+.chapter-rule {
+    flex: 0 0 1.75rem;
+    block-size: 1px;
+    background: currentColor;
+    transform-origin: left;
+}
+
+.chapter-line,
+[data-motion-text] {
+    display: block;
+}
+
+.chapter-line {
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: .15em;
+}
+
+[data-motion-chapter] {
+    position: relative;
+}
+
+.chapter-cut {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 3px;
+    background: #b78b6d;
+    pointer-events: none;
+    transform-origin: left;
+}
+
+.bruma-experience .chapter-cut {
+    background: #9a6245;
+    transform-origin: right;
+}
+
+/* La marca activa y el foco se distinguen incluso con movimiento reducido. */
+.home-header .nav-link::after {
+    position: absolute;
+    inset: auto 0 .45rem;
+    inline-size: min(100%, 2.1rem);
+    block-size: 1px;
+    background: currentColor;
+    content: '';
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--bruma-ease-out);
+}
+
+.home-header .nav-link:is(:hover, :focus-visible, [aria-current="location"]) {
+    color: var(--primary-color);
+}
+
+.home-header .nav-link:is(:hover, :focus-visible, [aria-current="location"])::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home-hero-line > * {
+        animation: bruma-title-rise 720ms var(--bruma-ease-out) backwards;
+    }
+
+    .home-hero-line:nth-child(2) > * {
+        animation-delay: 85ms;
+    }
+
+    .home-hero-line-accent > * {
+        animation-duration: 850ms;
+        animation-delay: 175ms;
+    }
+
+    .home-reservation:is(:hover, :focus-visible) .home-action-arrow {
+        transform: translateX(.28em);
+    }
+
+    .home-hero-actions .custom-btn:is(:hover, :focus-visible) .home-action-arrow {
+        transform: translate(.19em, .19em);
+    }
+
+    :is(.home-reservation, .home-hero-actions .custom-btn):active .home-action-arrow {
+        transform: scale(.86);
+    }
+}
+
+@keyframes bruma-title-rise {
+    from {
+        transform: translateY(102%);
+    }
+}

@@ -1,0 +1,1018 @@
+/* Bruma Café — adaptación visual de la plantilla Barista Cafe. */
+:root {
+    --white-color: #f1ede5;
+    --primary-color: #526047;
+    --secondary-color: #d4ae92;
+    --section-bg-color: #f1ede5;
+    --custom-btn-bg-color: #526047;
+    --custom-btn-bg-hover-color: #394733;
+    --dark-color: #38271f;
+    --p-color: #5b4b40;
+    --link-hover-color: #394733;
+    --body-font-family: Arial, sans-serif;
+    --border-radius-large: 2px;
+    --border-radius-medium: 2px;
+    --border-radius-small: 2px;
+    --p-font-size: 17px;
+    --menu-font-size: 15px;
+    --btn-font-size: 15px;
+    --bruma-shell: min(84rem, calc(100% - clamp(2.25rem, 10vw, 8rem)));
+    --bruma-ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-padding-top: 105px;
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: #f1ede5;
+    color: #38271f
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -.04em;
+    line-height: 1.08
+}
+
+h2 {
+    font-size: clamp(2.4rem, 4.5vw, 4.4rem)
+}
+
+h3 {
+    font-size: 2rem
+}
+
+p {
+    line-height: 1.65;
+    font-weight: 400
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #b9754d;
+    outline-offset: 4px
+}
+
+section {
+    scroll-margin-top: 10px
+}
+
+.section-padding {
+    padding: 96px 0
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 12px;
+    background: #fff;
+    color: #38271f;
+    padding: 10px;
+    z-index: 1000000
+}
+
+.skip-link:focus {
+    top: 10px
+}
+
+.bruma-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #f1ede5;
+    border-bottom: 1px solid #d8cdc1
+}
+
+.navbar {
+    padding: 12px 0
+}
+
+.navbar .container {
+    background: transparent;
+    padding: 0 12px;
+    border-radius: 0
+}
+
+.bruma-logo,
+.bruma-logo:hover {
+    display: inline-block;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    line-height: .8;
+    letter-spacing: -3px;
+    color: #38271f;
+    font-weight: 400;
+    padding: 0 0 5px
+}
+
+.bruma-logo span {
+    color: #a05e3b
+}
+
+.bruma-logo small {
+    display: block;
+    font-family: Arial, sans-serif;
+    letter-spacing: 1.9px;
+    font-size: 8px;
+    line-height: 1.3;
+    margin-top: 9px
+}
+
+.navbar-nav .nav-link {
+    color: #38271f;
+    font-weight: 500
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+    color: #526047;
+    text-decoration: underline;
+    text-underline-offset: 5px
+}
+
+.navbar-expand-lg .navbar-nav .nav-link {
+    margin: 0 7px;
+    padding: 10px
+}
+
+.navbar-toggler .navbar-toggler-icon,
+.navbar-toggler .navbar-toggler-icon::before,
+.navbar-toggler .navbar-toggler-icon::after {
+    background: #38271f
+}
+
+.custom-btn,
+.navbar .custom-btn {
+    background: #526047;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: #fff;
+    font-size: 15px;
+    padding: 13px 23px;
+    font-weight: 600;
+    white-space: normal
+}
+
+.custom-btn:hover,
+.custom-btn:focus {
+    background: #394733;
+    color: #fff
+}
+
+/* Encabezado y composición editorial de la portada. */
+:is(.home-header, .home-hero) .home-shell,
+:is(.about-section, .menu-section, .bruma-experience, .contact-section) > .container {
+    width: var(--bruma-shell);
+    max-width: none;
+    margin-inline: auto;
+}
+
+:is(.about-section, .menu-section, .bruma-experience, .contact-section) > .container {
+    padding-inline: 0;
+}
+
+.home-header .navbar {
+    padding-block: .875rem;
+}
+
+.home-header .navbar > .home-shell {
+    max-width: none;
+    padding: 0;
+}
+
+.home-header .bruma-logo {
+    margin: 0;
+}
+
+.home-header .navbar .navbar-collapse {
+    padding: 0;
+}
+
+.home-header .navbar-nav .nav-link {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: .75rem 0;
+    border-radius: 0;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+.home-header .navbar-nav .nav-link:is(:hover, :focus-visible) {
+    color: var(--primary-color);
+}
+
+.home-header .home-reservation,
+.home-hero-actions .custom-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 44px;
+    padding: .65rem .95rem;
+    font-size: .875rem;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.home-header .home-reservation {
+    margin: 0 0 .5rem;
+    border-color: var(--primary-color);
+    background: transparent;
+    color: var(--dark-color);
+}
+
+.home-header .home-reservation:is(:hover, :focus-visible, [aria-current="page"]) {
+    background: var(--primary-color);
+    color: var(--white-color);
+}
+
+.home-action-arrow {
+    color: inherit;
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: transform 220ms var(--bruma-ease-out);
+}
+
+@media (min-width: 992px) {
+    .home-header .navbar > .home-shell {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        column-gap: 1.5rem;
+    }
+
+    /* La marca, los enlaces y la reserva ocupan tres columnas en escritorio. */
+    .home-header .navbar-expand-lg .navbar-collapse {
+        display: contents !important;
+    }
+
+    .home-header .bruma-logo {
+        justify-self: start;
+    }
+
+    .home-header .navbar-nav {
+        gap: clamp(1.1rem, 3vw, 3.25rem);
+        padding: 0;
+    }
+
+    .home-header .home-reservation {
+        justify-self: end;
+        margin: 0;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .home-header .navbar-toggler {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        padding: .6rem .75rem;
+        border: 1px solid #d8cdc1;
+        border-radius: 2px;
+        color: var(--dark-color);
+        font-size: .875rem;
+        font-weight: 600;
+    }
+
+    .home-header .navbar-toggler:focus-visible {
+        outline: 3px solid #b9754d;
+        outline-offset: 4px;
+    }
+
+    .home-menu-icon {
+        position: relative;
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .home-menu-icon::before,
+    .home-menu-icon::after {
+        position: absolute;
+        inset: calc(50% - 1px) 0 auto;
+        height: 2px;
+        background: currentColor;
+        content: '';
+        transition: transform 240ms var(--bruma-ease-out);
+    }
+
+    .home-menu-icon::before {
+        transform: translateY(-3px);
+    }
+
+    .home-menu-icon::after {
+        transform: translateY(3px);
+    }
+
+    .home-header .navbar-toggler[aria-expanded="true"] .home-menu-icon::before {
+        transform: rotate(45deg);
+    }
+
+    .home-header .navbar-toggler[aria-expanded="true"] .home-menu-icon::after {
+        transform: rotate(-45deg);
+    }
+
+    .home-header .navbar-nav {
+        margin-top: .875rem;
+        padding: .375rem 0 .75rem;
+        border-top: 1px solid #d8cdc1;
+    }
+}
+
+.home-hero {
+    padding-block: clamp(1.75rem, 4.8vw, 4.75rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+.home-hero-layout {
+    display: grid;
+    grid-template:
+        ". figure" 1fr
+        "heading figure" auto
+        "content figure" auto
+        ". figure" 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.home-hero-heading {
+    grid-area: heading;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.home-hero-location {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 clamp(1rem, 2.5vw, 2.25rem);
+    color: var(--primary-color);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+:is(.home-hero-location, .section-label)::before {
+    flex: 0 0 1.75rem;
+    block-size: 1px;
+    background: currentColor;
+    content: '';
+    transform-origin: left;
+}
+
+.home-hero h1 {
+    margin: 0;
+    font-size: clamp(3.25rem, 7.1vw, 8rem);
+    line-height: .91;
+    letter-spacing: -.067em;
+}
+
+.home-hero-line {
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: .1em;
+}
+
+.home-hero-line > * {
+    display: block;
+}
+
+.home-hero-line-accent {
+    padding-inline-start: .28em;
+    color: #a05e3b;
+}
+
+.home-hero-figure {
+    grid-area: figure;
+    align-self: start;
+    margin: 0;
+}
+
+.home-hero-photo {
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    background: #e5d9ca;
+}
+
+.home-hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% center;
+}
+
+:is(.home-hero-figure, .about-figure) figcaption {
+    padding-top: .75rem;
+    color: var(--p-color);
+    font-size: .6875rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.home-hero-content {
+    grid-area: content;
+}
+
+.home-hero-content p {
+    max-width: 39ch;
+    margin: 0 0 1.15rem;
+    font-size: clamp(1rem, 1.28vw, 1.1875rem);
+    text-wrap: pretty;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem clamp(.9rem, 1.5vw, 1.5rem);
+}
+
+.home-hero-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--dark-color);
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .35em;
+    transition: color 200ms ease, text-underline-offset 200ms ease;
+}
+
+.home-hero-link:is(:hover, :focus-visible) {
+    color: var(--primary-color);
+    text-underline-offset: .55em;
+}
+
+@media (max-width: 719.98px) {
+    .home-hero-layout {
+        grid-template: "heading" "content" "figure" / minmax(0, 1fr);
+        row-gap: 1.25rem;
+    }
+
+    .home-hero-heading {
+        margin: 0;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(3.25rem, 10.5vw, 5.75rem);
+    }
+
+    .home-hero-photo {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.125rem;
+    color: var(--primary-color);
+    font-size: .75rem;
+    letter-spacing: .16em;
+    font-weight: 700;
+}
+
+/* El reportaje alterna el ancho del titular con el peso de la fotografía. */
+.about-section {
+    background: var(--white-color);
+}
+
+.about-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+.about-heading h2 {
+    max-inline-size: 17ch;
+    margin: 0;
+    font-size: clamp(2.65rem, 6.15vw, 5.75rem);
+    text-wrap: balance;
+}
+
+.about-copy {
+    max-inline-size: 32rem;
+}
+
+.about-copy > p:first-child {
+    font: 400 clamp(1.4rem, 2.3vw, 1.95rem)/1.35 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.025em;
+    color: var(--dark-color);
+}
+
+.about-figure,
+.experience-figure {
+    margin: 0;
+}
+
+.about-photo,
+.experience-photo {
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+.about-photo {
+    block-size: 100%;
+    object-position: 50% 60%;
+}
+
+.about-photo-frame {
+    aspect-ratio: 4 / 4.5;
+    overflow: hidden;
+}
+
+@media (min-width: 992px) {
+    .about-editorial {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: clamp(.75rem, 1.6vw, 1.5rem);
+    }
+
+    .about-heading {
+        grid-column: 2 / -1;
+        grid-row: 1;
+    }
+
+    .about-figure {
+        grid-column: 1 / 6;
+        grid-row: 2;
+    }
+
+    .about-copy {
+        grid-column: 7 / 12;
+        grid-row: 2;
+        align-self: center;
+    }
+}
+
+.text-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    margin-top: 12px;
+    color: #394733
+}
+
+.menu-section {
+    background: #38271f;
+    color: #f1ede5
+}
+
+.menu-section h2,
+.menu-section h3,
+.menu-section h4 {
+    color: #f1ede5
+}
+
+.menu-section .section-label {
+    color: #e5bfa3
+}
+
+.menu-intro {
+    display: grid;
+    gap: .75rem;
+    margin-block-end: clamp(2rem, 5vw, 4.5rem);
+}
+
+.menu-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    margin-block: -1rem 2.25rem;
+}
+
+.menu-jumps a {
+    display: inline-flex;
+    min-block-size: 44px;
+    align-items: center;
+    gap: .45rem;
+    color: var(--white-color);
+    font-size: .875rem;
+    text-decoration: underline;
+    text-underline-offset: .35em;
+}
+
+.menu-jumps a:is(:hover, :focus-visible) {
+    color: #e5bfa3;
+}
+
+.menu-jumps a:focus-visible,
+.menu-category:focus-visible {
+    outline: 2px solid #e5bfa3;
+    outline-offset: 4px;
+}
+
+.menu-categories {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5.5vw, 6rem);
+}
+
+.menu-category h3 {
+    margin: 0 0 .8rem;
+    font-size: clamp(1.95rem, 3.35vw, 3rem);
+}
+
+.menu-list {
+    margin: 0;
+    padding: 0;
+    border-block: 1px solid #b39078;
+    list-style: none;
+}
+
+.menu-block {
+    padding-block: .95rem;
+}
+
+.menu-block + .menu-block {
+    border-block-start: 1px solid #8b7363;
+}
+
+.menu-item-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .75rem;
+}
+
+.menu-block h4 {
+    margin: 0;
+    font: 400 clamp(1.16rem, 2vw, 1.38rem)/1.2 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+}
+
+.menu-block strong {
+    color: #e5bfa3;
+    font-size: 1rem;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+}
+
+.menu-block p {
+    margin: .35rem 0 0;
+    color: #e5d7cd;
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+@media (min-width: 992px) {
+    .menu-intro {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
+
+    .menu-jumps {
+        display: none;
+    }
+
+    .menu-categories {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+}
+
+/* El corte de la carta al espacio repite el filete de la portada. */
+.bruma-experience {
+    background: #e5d9ca;
+}
+
+.experience-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.experience-copy > p:not(.section-label) {
+    max-inline-size: 39ch;
+}
+
+.experience-copy h2 em {
+    color: #884e34;
+}
+
+.experience-photo-frame {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #bc947b;
+}
+
+.experience-photo {
+    block-size: 100%;
+}
+
+@media (min-width: 992px) {
+    .experience-layout {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+}
+
+@keyframes draw-editorial-rule {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+.contact-section {
+    background: #526047;
+    color: #f1ede5
+}
+
+.contact-section h2,
+.contact-section h3,
+.contact-section p,
+.contact-section .section-label {
+    color: #f1ede5
+}
+
+.contact-section .custom-btn {
+    background: #f1ede5;
+    color: #38271f
+}
+
+.contact-section .custom-btn:hover {
+    background: #fff
+}
+
+.hours {
+    margin: 25px 0 0
+}
+
+.hours>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-top: 1px solid #b1b9a9
+}
+
+.hours dt {
+    font-weight: 400
+}
+
+.hours dd {
+    margin: 0;
+    white-space: nowrap
+}
+
+.site-footer {
+    background: #38271f;
+    padding: 55px 0 20px;
+    color: #f1ede5
+}
+
+.footer-logo,
+.footer-logo:hover {
+    color: #f1ede5
+}
+
+.footer-logo span {
+    color: #d4ae92
+}
+
+.site-footer .footer-heading {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: 0;
+    font-weight: 700;
+    color: #f1ede5;
+    margin-bottom: 13px
+}
+
+.site-footer p,
+.site-footer-link,
+.footer-bottom {
+    color: #e5d7cd;
+    font-size: 14px;
+    line-height: 1.6
+}
+
+.footer-bottom {
+    border-top: 1px solid #8b7363;
+    margin-top: 30px;
+    padding-top: 18px
+}
+
+.footer-bottom a {
+    color: #e5bfa3;
+    text-decoration: underline
+}
+
+.booking-section {
+    background: #e5d9ca
+}
+
+.booking-form-wrap {
+    margin: 0;
+    background: #f1ede5;
+    border-radius: 0
+}
+
+.booking-form {
+    padding: 44px
+}
+
+.booking-form h1 {
+    font-size: clamp(2.8rem, 4.6vw, 4.7rem)
+}
+
+.booking-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px
+}
+
+.booking-form .form-control {
+    background: #fffdf9;
+    border: 1px solid #aa9788;
+    border-radius: 0;
+    min-height: 46px;
+    color: #38271f
+}
+
+.booking-form-image {
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+    object-position: center
+}
+
+.booking-form-image-wrap {
+    height: 100%
+}
+
+.booking-time-hint,
+.booking-noscript {
+    margin: .5rem 0 0;
+    color: var(--p-color);
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+.booking-time-hint {
+    min-block-size: 2.9em;
+}
+
+/* La comanda comparte el papel y los filetes de la carta. */
+.booking-ticket {
+    position: relative;
+    margin-block-start: 1.75rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #aa9788;
+    border-block-end-style: dashed;
+    background: #fffdf9;
+    color: var(--dark-color);
+}
+
+.booking-ticket::before {
+    position: absolute;
+    inset: -1px -1px auto;
+    block-size: 2px;
+    background: var(--primary-color);
+    content: '';
+    transform-origin: left;
+}
+
+.booking-ticket-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .6rem 1rem;
+}
+
+.booking-ticket-header h2 {
+    margin: 0;
+    font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+}
+
+.booking-ticket-header h2:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+.booking-ticket-stamp {
+    padding: .25rem .5rem;
+    border: 1px solid currentColor;
+    color: var(--primary-color);
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.booking-ticket-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem 1rem;
+    margin: 1rem 0 .85rem;
+    padding-block: .85rem;
+    border-block: 1px dashed #aa9788;
+}
+
+.booking-ticket-details dt {
+    color: var(--p-color);
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.booking-ticket-details dd {
+    margin: .15rem 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.booking-ticket .booking-ticket-note {
+    margin: 0;
+    font-size: .875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .booking-ticket:not([hidden])::before {
+        animation: draw-editorial-rule 160ms var(--bruma-ease-out) both;
+    }
+}
+
+@media(max-width:991px) {
+    .navbar .container {
+        padding: 0 16px
+    }
+
+    .navbar .navbar-collapse {
+        padding: 15px 0
+    }
+
+    .navbar-expand-lg .navbar-nav .nav-link {
+        margin: 0;
+        padding: 12px 0
+    }
+
+    .section-padding {
+        padding: 65px 0
+    }
+
+    .booking-form-image {
+        max-height: 400px;
+        min-height: 0
+    }
+}
+
+@media(max-width:575px) {
+    .bruma-logo {
+        font-size: 40px
+    }
+
+    .booking-ticket-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-ticket-details > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .75rem;
+        align-items: baseline;
+    }
+
+    .booking-form {
+        padding: 26px 20px
+    }
+
+    .section-padding {
+        padding: 56px 0
+    }
+
+    .hours {
+        font-size: 14px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        /* Prevalece sobre el estilo en línea que ScrollTrigger puede restaurar. */
+        scroll-behavior: auto !important
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important
+    }
+}

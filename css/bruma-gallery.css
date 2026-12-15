@@ -1,0 +1,114 @@
+/* Secuencia fotográfica de Experiencia. El desplazamiento sigue siendo nativo. */
+.bruma-gallery {
+    min-inline-size: 0;
+}
+
+.bruma-gallery__viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #92735d transparent;
+}
+
+.bruma-gallery__viewport:focus-visible,
+.bruma-gallery__button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.bruma-gallery__track {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bruma-gallery__slide {
+    min-inline-size: 0;
+    scroll-snap-align: start;
+}
+
+.bruma-gallery__photo--bar {
+    object-position: center 56%;
+}
+
+.bruma-gallery__caption {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin-block-start: .45rem;
+    color: var(--p-color);
+}
+
+.bruma-gallery__marker[hidden],
+.bruma-gallery__controls[hidden] {
+    display: none;
+}
+
+.bruma-gallery__marker {
+    flex: 0 0 auto;
+    border-inline-end: 1px solid #ac8f76;
+    padding-inline-end: .55rem;
+    color: var(--primary-color);
+    font-size: .6875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .05em;
+}
+
+.bruma-gallery__label {
+    font-size: .8125rem;
+}
+
+.bruma-gallery__controls {
+    display: inline-flex;
+    margin-inline-start: auto;
+}
+
+.bruma-gallery__button {
+    display: grid;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    place-items: center;
+    border: 1px solid #aa8c73;
+    padding: 0;
+    background: transparent;
+    color: var(--dark-color);
+    font: 400 1.25rem/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.bruma-gallery__button + .bruma-gallery__button {
+    border-inline-start: 0;
+}
+
+.bruma-gallery__button:focus-visible {
+    position: relative;
+}
+
+.bruma-gallery__button[aria-disabled="true"] {
+    color: #796b60;
+    cursor: default;
+}
+
+.bruma-gallery__button:not([aria-disabled="true"]):is(:hover, :active) {
+    background: var(--white-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bruma-gallery__button span {
+        transition: transform 200ms var(--bruma-ease-out);
+    }
+
+    .bruma-gallery__button[data-gallery-prev]:not([aria-disabled="true"]):is(:hover, :focus-visible) span {
+        transform: translateX(-.16rem);
+    }
+
+    .bruma-gallery__button[data-gallery-next]:not([aria-disabled="true"]):is(:hover, :focus-visible) span {
+        transform: translateX(.16rem);
+    }
+}
